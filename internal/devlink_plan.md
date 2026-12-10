@@ -109,6 +109,8 @@ M0–M2 are enough to start the Dune port's M0 (the device spike) without manual
 
 ## 10. Questions for the user (defaults in brackets)
 
+**Decided 2026-12-10: the user took all four defaults** (H700 first; try the outbound route in M0; `/exec` exists, off by default; name `devlink`). Implementation has not started and waits for the user's go.
+
 1. Which devices first, and does each one have Wi-Fi with an SSH-free stock OS? [the Anbernic H700 first]
 2. Does the host firewall or docker setup allow the container to open connections to the LAN, or would you rather publish a port (§2)? [try the outbound route in M0 first]
 3. Should `/exec` exist at all? [yes, off by default, switched on on the device per session]
