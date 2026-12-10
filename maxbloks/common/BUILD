@@ -3,7 +3,8 @@
 
 py_library(
     name = "common",
-    srcs = ["compat_sdl.py", "anbernic.py"],
+    srcs = ["compat_sdl.py", "anbernic.py", "devhook.py"],
     data = ["version.json"],
+    deps = ["@games_pip_deps//pygame_ce"],
     visibility = ["//visibility:public"],
 )

@@ -1,6 +1,6 @@
 # devlink: a direct link between the handhelds and the dev container (plan)
 
-Date: 2026-12-10. New app: `maxbloks/devlink/`. Status: plan only.
+Date: 2026-12-10. New app: `maxbloks/devlink/`. Status: M1-M4 code on branch `devlink`, tested on desktop only. M0, M5 and the first release wait for a device.
 
 ## 1. Goal
 
@@ -109,7 +109,7 @@ M0–M2 are enough to start the Dune port's M0 (the device spike) without manual
 
 ## 10. Questions for the user (defaults in brackets)
 
-**Decided 2026-12-10: the user took all four defaults** (H700 first; try the outbound route in M0; `/exec` exists, off by default; name `devlink`). Implementation has not started and waits for the user's go.
+**Decided 2026-12-10: the user took all four defaults** (H700 first; try the outbound route in M0; `/exec` exists, off by default; name `devlink`). The user gave the go on 2026-12-10.
 
 1. Which devices first, and does each one have Wi-Fi with an SSH-free stock OS? [the Anbernic H700 first]
 2. Does the host firewall or docker setup allow the container to open connections to the LAN, or would you rather publish a port (§2)? [try the outbound route in M0 first]

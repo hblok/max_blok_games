@@ -16,6 +16,7 @@ from __future__ import annotations
 import sys
 import pygame
 
+from maxbloks.starfighter import devhook
 from maxbloks.starfighter.compat_sdl import init_display
 from maxbloks.starfighter.settings import (
     LOGICAL_WIDTH, LOGICAL_HEIGHT, FULLSCREEN, TARGET_FPS,
@@ -62,6 +63,7 @@ def main() -> None:
     )
     screen_w, screen_h = info["width"], info["height"]
     pygame.display.set_caption("STARFIGHTER")
+    devhook.attach(screen)
 
     print(f"[starfighter] display: {screen_w}×{screen_h}  "
           f"driver={info['driver']}  renderer={info['renderer']}")
@@ -79,6 +81,7 @@ def main() -> None:
     running = True
     while running:
         # --- Input ----------------------------------------------------
+        devhook.pump()
         inp = inp_handler.update()
         if inp.quit_requested:
             running = False

@@ -8,6 +8,7 @@ Exposes a simple InputState that the game loop reads each frame.
 """
 
 import pygame
+from maxbloks.starfighter import devhook
 from maxbloks.starfighter.settings import (
     JOYSTICK_DEADZONE,
     JOYSTICK_FIRE_BUTTONS,
@@ -95,6 +96,14 @@ class InputHandler:
         state.rotate_right = keys[pygame.K_RIGHT]
         state.thrust = keys[pygame.K_UP]
         state.fire = keys[pygame.K_SPACE]
+
+        # --- devlink remote input (invisible to the polling here) -----
+        remote_x, remote_y = devhook.hat()
+        state.rotate_left = state.rotate_left or remote_x < 0 or devhook.key_held(pygame.K_LEFT)
+        state.rotate_right = state.rotate_right or remote_x > 0 or devhook.key_held(pygame.K_RIGHT)
+        state.thrust = state.thrust or remote_y > 0 or devhook.key_held(pygame.K_UP)
+        state.fire = (state.fire or devhook.key_held(pygame.K_SPACE)
+                      or any(devhook.button_held(b) for b in JOYSTICK_FIRE_BUTTONS))
 
         # --- Joystick (continuous) ------------------------------------
         js = self._joystick

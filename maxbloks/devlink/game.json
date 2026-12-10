@@ -1,0 +1,13 @@
+[
+  {
+  "id": "devlink",
+  "name": "devlink",
+  "version": "{VERSION}",
+  "description": "LAN link to the dev machine.",
+  "author": "H.Blok",
+  "entryPoint": "maxbloks/devlink/main.py",
+  "startScript": "Devlink.sh",
+  "icon": "Devlink.png",
+  "downloadUrl": "https://github.com/hblok/max_blok_games/releases/download/v{VERSION}-devlink/devlink-{VERSION}-py3-none-any.whl"
+  }
+]

@@ -22,7 +22,7 @@ def get_source_modules():
     modules = []
 
     for py_file in source_dir.rglob("*.py"):
-        if py_file.name == "__init__.py":
+        if py_file.name == "__init__.py" or py_file.is_symlink():
             continue
 
         rel_path = py_file.relative_to(source_dir)
